@@ -1,0 +1,6 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><title>Zukko ovozi</title><body style="font:600 15px sans-serif;padding:14px">Bu oyna Zukkoning ovozi uchun kerak. Uni yopmang.<script type="module">
+import {uzVoices,edgeSay,stopVoice} from './edgevoice.js';const post=(p,b)=>fetch(p,{method:'POST',body:JSON.stringify(b)});let bad=0;
+let had='-';const hello=v=>{const n=v.map(x=>x.name),k=n.join();if(k!==had){had=k;post('hello',{voices:n})}};hello(await uzVoices());setInterval(async()=>{if(!had)hello(await uzVoices(0))},3000);
+for(;;){let j;try{j=await (await fetch('next')).json();bad=0}catch{if(++bad>12){window.close();break}await new Promise(r=>setTimeout(r,700));continue}
+ if(j.cmd==='close'){window.close();break}if(j.cmd==='stop')stopVoice();if(j.cmd==='say')edgeSay(j.text,{...j.opt,onstart:()=>post('started',{id:j.id})}).then(()=>post('done',{id:j.id}),e=>post('done',{id:j.id,err:e.message}))}
+</script></body></html>

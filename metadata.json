@@ -1,0 +1,6 @@
+{
+  "name": "Hisob yo'li",
+  "description": "Al-Xorazmiy bilan Xorazm sahrosi bo'ylab interaktiv matematika sarguzashti — yangilangan dizayn, doskadagi darslar va tabiiy o'zbek erkak AI ovozi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

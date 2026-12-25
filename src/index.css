@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+:root {
+  --night: #121740;
+  --night-deep: #0b0f2c;
+  --lapis: #24388e;
+  --lapis-soft: #3148a8;
+  --tile: #14b8b1;
+  --tile-dark: #0c7e79;
+  --sand: #f6dfb2;
+  --sand-light: #fcf3e1;
+  --parchment: #f8f3ea;
+  --gold: #f5ad24;
+  --gold-bright: #ffd06b;
+  --gold-dark: #b87300;
+  --anor: #d93654;
+  --chalk: #f3f7ee;
+  --board: #0d423b;
+  --board-deep: #072722;
+  --walnut: #5c3618;
+  --walnut-light: #875529;
+  --ink: #171e46;
+  --ink-muted: #535f8c;
+  --mist: #edf2fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.45;
+  background: var(--night);
+  color: var(--ink);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Unbounded", sans-serif;
+  line-height: 1.2;
+}
+
+.font-chalk {
+  font-family: "Caveat", cursive;
+}
+
+body.cyr h1,
+body.cyr h2,
+body.cyr h3,
+body.cyr .font-display {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--lapis) !important;
+}
+
+/* Pressable buttons faithful to original Hisob yo'li tactile UX */
+.btn-go {
+  background: linear-gradient(180deg, #ffca4f 0%, #f3a419 100%);
+  color: #3a2100;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #b87300, 0 8px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.btn-go:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.btn-go:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b87300;
+}
+
+.btn-tile {
+  background: linear-gradient(180deg, #27d2ca 0%, #13ada6 100%);
+  color: #032d2b;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #0a7873, 0 8px 18px rgba(0, 0, 0, 0.22);
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.14s ease;
+}
+
+.btn-tile:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0a7873;
+}
+
+/* Coin visual */
+.coin-disc {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff3be, #ffb72d 52%, #b97000 100%);
+  box-shadow: inset 0 0 0 2.5px #e69d12, 0 2px 6px rgba(0, 0, 0, 0.35);
+  display: inline-block;
+  flex: none;
+}
+
+/* Subtle geometric Khwarazmian border frame for chalkboard */
+.board-frame {
+  border: 12px solid var(--walnut-light);
+  box-shadow:
+    inset 0 0 0 2px rgba(245, 173, 36, 0.45),
+    inset 0 0 80px rgba(3, 24, 21, 0.88),
+    0 18px 42px rgba(5, 8, 22, 0.55);
+  background:
+    radial-gradient(ellipse at 30% 15%, rgba(30, 120, 108, 0.28), transparent 60%),
+    linear-gradient(165deg, #0f4d44 0%, #0a3832 100%);
+}
+
+/* Chalk line reveal */
+@keyframes chalkReveal {
+  from {
+    clip-path: inset(-12px 100% -12px 0);
+    opacity: 0.45;
+  }
+  to {
+    clip-path: inset(-12px -12px -12px 0);
+    opacity: 1;
+  }
+}
+
+.chalk-line {
+  animation: chalkReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes chalkDrift {
+  0%, 100% { transform: translateY(0px) rotate(-18deg); }
+  50% { transform: translateY(-4px) rotate(-12deg); }
+}
+
+.chalk-cursor {
+  animation: chalkDrift 1.4s ease-in-out infinite;
+}
+
+/* Gentle dust mote / firefly ambient motion on desert map */
+@keyframes floatDust {
+  0% { transform: translate(0, 0); opacity: 0; }
+  25% { opacity: 0.7; }
+  75% { opacity: 0.55; }
+  100% { transform: translate(28px, -38px); opacity: 0; }
+}
+
+.dust-mote {
+  animation: floatDust linear infinite;
+}
+
+/* Caravan route dash flow */
+@keyframes routeDash {
+  to { stroke-dashoffset: -36; }
+}
+
+.route-flow {
+  animation: routeDash 2.2s linear infinite;
+}
+
+/* Audio wave bars synced to Al-Khwarizmi speaking */
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+.wave-bar {
+  transform-origin: center bottom;
+  animation: waveBar 0.9s ease-in-out infinite;
+}
+
+/* Station beacon gentle ripple */
+@keyframes beaconPulse {
+  0% { transform: scale(1); opacity: 0.65; }
+  100% { transform: scale(1.68); opacity: 0; }
+}
+
+.beacon-ring {
+  animation: beaconPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Slide panel smooth entrance */
+@keyframes panelIn {
+  from { transform: translateX(30px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.panel-enter {
+  animation: panelIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Math fraction / root / system helpers matching original style.css */
+.fr {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1;
+  margin: 0 5px;
+  font-size: 0.78em;
+}
+.fr i {
+  font-style: normal;
+  padding: 1px 6px;
+}
+.fr i + i {
+  border-top: 2.5px solid currentColor;
+  padding-top: 3px;
+}
+
+.rt {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  line-height: 1.05;
+}
+.rt b {
+  font-weight: inherit;
+  width: 0.62em;
+  flex: none;
+  margin-right: -0.02em;
+  background: currentColor;
+  clip-path: polygon(0 58%, 24% 46%, 48% 80%, 88% 0, 100% 0, 100% 5%, 94% 5%, 54% 100%, 42% 100%, 19% 60%, 3% 67%);
+}
+.rt i {
+  font-style: normal;
+  border-top: 0.08em solid currentColor;
+  padding: 0.08em 0.12em 0.02em 0.06em;
+}
+
+.sys {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  border-left: 0.09em solid currentColor;
+  border-radius: 0.35em 0 0 0.35em;
+  padding: 0 0 0 0.42em;
+  margin-left: 0.2em;
+  line-height: 1.25;
+}
+.sys i {
+  font-style: normal;
+  white-space: nowrap;
+}
+
+/* Custom subtle scrollbars */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(145, 165, 200, 0.35) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(145, 165, 200, 0.35);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chalk-line,
+  .chalk-cursor,
+  .dust-mote,
+  .route-flow,
+  .wave-bar,
+  .beacon-ring,
+  .panel-enter {
+    animation: none !important;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+/* Clean print layout for Sertifikat (A4 landscape) & Chek (A5 landscape) */
+@media print {
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
